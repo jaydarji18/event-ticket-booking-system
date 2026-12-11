@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment variables (DB URL, JWT secrets, API keys)
+.env
+.env.*
+*.env
+
+# Logs & runtime data
+logs/
+*.log
+npm-debug.log*
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Test coverage & cache
+coverage/
+.nyc_output/
+.npm
+.eslintcache
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
