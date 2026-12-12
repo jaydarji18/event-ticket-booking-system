@@ -116,7 +116,7 @@ export default function MyBookingsPage() {
                 </div>
                 <div>
                   <span className="detail-label">Total Paid</span>
-                  <span className="detail-value">${Number(booking.total_amount).toFixed(2)}</span>
+                  <span className="detail-value">₹{Number(booking.total_amount).toFixed(2)}</span>
                 </div>
                 <div>
                   <span className="detail-label">Payment</span>

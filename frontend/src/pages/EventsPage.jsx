@@ -276,7 +276,7 @@ export default function EventsPage() {
               <div className="event-body">
                 <div className="event-meta-top">
                   <span className="event-badge">{event.category}</span>
-                  <span className="event-price">${Number(event.base_price).toFixed(2)}</span>
+                  <span className="event-price">₹{Number(event.base_price).toFixed(2)}</span>
                 </div>
                 <h2>{event.title}</h2>
                 {event.description && <p className="event-desc">{event.description}</p>}
