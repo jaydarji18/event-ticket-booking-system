@@ -18,7 +18,7 @@ export default function Navbar() {
         </Link>
 
         <nav className="navbar-links" aria-label="Main navigation">
-          <Link to="/" className="nav-link">
+          <Link to="/events" className="nav-link">
             Events
           </Link>
           {isAuthenticated ? (
@@ -26,6 +26,11 @@ export default function Navbar() {
               <Link to="/dashboard" className="nav-link">
                 Dashboard
               </Link>
+              {user?.role === 'admin' && (
+                <Link to="/admin/events/new" className="nav-link">
+                  Create Event
+                </Link>
+              )}
               <span className="nav-user">Hi, {user?.name || 'User'}</span>
               <button type="button" onClick={handleLogout} className="btn btn-outline">
                 Logout

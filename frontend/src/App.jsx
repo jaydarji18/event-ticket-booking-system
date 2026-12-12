@@ -1,40 +1,12 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import AdminRoute from './components/AdminRoute';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import AdminEventFormPage from './pages/AdminEventFormPage';
+import EventsPage from './pages/EventsPage';
 import Login from './pages/Login';
 import Register from './pages/Register';
-
-function HomePage() {
-  const { user, isAuthenticated } = useAuth();
-
-  return (
-    <section className="home-hero">
-      <h1>Book Live Events Effortlessly</h1>
-      <p>
-        {isAuthenticated
-          ? `Signed in as ${user?.name || user?.email}. Explore upcoming events or open your dashboard.`
-          : 'Create an account or sign in to reserve seats and manage your tickets.'}
-      </p>
-      <div className="hero-actions">
-        {isAuthenticated ? (
-          <Link to="/dashboard" className="btn btn-primary">
-            Go to Dashboard
-          </Link>
-        ) : (
-          <>
-            <Link to="/register" className="btn btn-primary">
-              Get Started
-            </Link>
-            <Link to="/login" className="btn btn-outline">
-              Sign In
-            </Link>
-          </>
-        )}
-      </div>
-    </section>
-  );
-}
 
 function DashboardPage() {
   const { user } = useAuth();
@@ -72,7 +44,8 @@ function App() {
           <Navbar />
           <main className="main-content">
             <Routes>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<EventsPage />} />
+              <Route path="/events" element={<EventsPage />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route
@@ -81,6 +54,22 @@ function App() {
                   <ProtectedRoute>
                     <DashboardPage />
                   </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin/events/new"
+                element={
+                  <AdminRoute>
+                    <AdminEventFormPage />
+                  </AdminRoute>
+                }
+              />
+              <Route
+                path="/admin/events/:id/edit"
+                element={
+                  <AdminRoute>
+                    <AdminEventFormPage />
+                  </AdminRoute>
                 }
               />
             </Routes>

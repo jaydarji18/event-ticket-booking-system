@@ -30,7 +30,7 @@ CREATE TABLE events (
   id SERIAL PRIMARY KEY,
   title VARCHAR(200) NOT NULL,
   description TEXT,
-  category VARCHAR(50) NOT NULL DEFAULT 'General',
+  category VARCHAR(50) NOT NULL DEFAULT 'concert', -- e.g., concert, conference, sports, theatre
   venue VARCHAR(200) NOT NULL,
   city VARCHAR(100) NOT NULL,
   event_date TIMESTAMPTZ NOT NULL,
