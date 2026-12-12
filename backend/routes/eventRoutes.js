@@ -1,5 +1,9 @@
 import { Router } from 'express';
 import {
+  addEventSeats,
+  bookEventTickets,
+} from '../controllers/bookingController.js';
+import {
   createEvent,
   deleteEvent,
   getUpcomingEvents,
@@ -14,8 +18,12 @@ const router = Router();
 router.get('/search', searchEvents);
 router.get('/', getUpcomingEvents);
 
+// Authenticated booking route
+router.post('/:id/book', protect, bookEventTickets);
+
 // Admin-only routes
 router.post('/', protect, authorizeRoles('admin'), createEvent);
+router.post('/:id/add-seats', protect, authorizeRoles('admin'), addEventSeats);
 router.put('/:id', protect, authorizeRoles('admin'), updateEvent);
 router.delete('/:id', protect, authorizeRoles('admin'), deleteEvent);
 

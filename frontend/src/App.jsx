@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import AdminEventFormPage from './pages/AdminEventFormPage';
 import EventsPage from './pages/EventsPage';
 import Login from './pages/Login';
+import MyBookingsPage from './pages/MyBookingsPage';
 import Register from './pages/Register';
 
 function DashboardPage() {
@@ -48,6 +49,14 @@ function App() {
               <Route path="/events" element={<EventsPage />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route
+                path="/my-bookings"
+                element={
+                  <ProtectedRoute>
+                    <MyBookingsPage />
+                  </ProtectedRoute>
+                }
+              />
               <Route
                 path="/dashboard"
                 element={

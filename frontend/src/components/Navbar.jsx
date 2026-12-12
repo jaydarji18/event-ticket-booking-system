@@ -23,6 +23,9 @@ export default function Navbar() {
           </Link>
           {isAuthenticated ? (
             <>
+              <Link to="/my-bookings" className="nav-link">
+                My Bookings
+              </Link>
               <Link to="/dashboard" className="nav-link">
                 Dashboard
               </Link>
