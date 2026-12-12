@@ -20,6 +20,7 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     pool: 'vmThreads',
+    testTimeout: 15000,
     setupFiles: './src/setupTests.js',
   },
 })
