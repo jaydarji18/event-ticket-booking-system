@@ -40,7 +40,7 @@ export default function BookTicketModal({ event, onClose, onSuccess }) {
       <div className="modal-card">
         <h2 id="book-modal-title">Book Tickets — {event.title}</h2>
         <p className="auth-subtitle">
-          ${Number(event.base_price).toFixed(2)} per ticket · {event.available_seats} seats available
+          ₹{Number(event.base_price).toFixed(2)} per ticket · {event.available_seats} seats available
         </p>
 
         {error && (
@@ -66,7 +66,7 @@ export default function BookTicketModal({ event, onClose, onSuccess }) {
 
           <div className="booking-total">
             <span>Total</span>
-            <strong>${totalPrice}</strong>
+            <strong>₹{totalPrice}</strong>
           </div>
 
           <div className="search-actions">

@@ -286,7 +286,7 @@ export default function AdminEventFormPage() {
 
           <div className="form-row">
             <div className="form-group">
-              <label htmlFor="base_price">Base Price ($)</label>
+              <label htmlFor="base_price">Base Price (₹)</label>
               <input
                 id="base_price"
                 name="base_price"

@@ -95,8 +95,8 @@ describe('Bookings & Seat Management Frontend Tests', () => {
       await user.clear(ticketInput);
       await user.type(ticketInput, '3');
 
-      // Live calculated total: 3 * $50.00 = $150.00
-      expect(screen.getByText(/\$150\.00/)).toBeInTheDocument();
+      // Live calculated total: 3 * ₹50.00 = ₹150.00
+      expect(screen.getByText(/₹150\.00/)).toBeInTheDocument();
 
       // Sold-out / conflict error test
       api.post.mockRejectedValueOnce({
