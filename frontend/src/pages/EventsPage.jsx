@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { deleteEvent, getUpcomingEvents, searchEvents } from '../api/eventsApi';
+import AddSeatsModal from '../components/AddSeatsModal';
+import BookTicketModal from '../components/BookTicketModal';
 import { useAuth } from '../context/AuthContext';
 
 const CATEGORIES = [
@@ -21,8 +23,9 @@ const initialFilters = {
 };
 
 export default function EventsPage() {
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const isAdmin = user?.role === 'admin';
+  const navigate = useNavigate();
 
   const [events, setEvents] = useState([]);
   const [filters, setFilters] = useState(initialFilters);
@@ -31,6 +34,9 @@ export default function EventsPage() {
   const [isSearching, setIsSearching] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [confirmation, setConfirmation] = useState('');
+  const [bookingEvent, setBookingEvent] = useState(null);
+  const [addSeatsEvent, setAddSeatsEvent] = useState(null);
 
   const loadUpcoming = useCallback(async (targetPage = 1) => {
     setLoading(true);
@@ -242,6 +248,12 @@ export default function EventsPage() {
         </div>
       )}
 
+      {confirmation && (
+        <div className="form-success" role="status">
+          {confirmation}
+        </div>
+      )}
+
       {loading ? (
         <p className="events-status" role="status">
           Loading events...
@@ -278,8 +290,33 @@ export default function EventsPage() {
                   {event.available_seats} / {event.total_seats} seats available
                 </p>
 
+                <div className="event-card-actions">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    disabled={event.available_seats <= 0}
+                    onClick={() => {
+                      if (!isAuthenticated) {
+                        navigate('/login');
+                        return;
+                      }
+                      setConfirmation('');
+                      setBookingEvent(event);
+                    }}
+                  >
+                    {event.available_seats > 0 ? 'Book Tickets' : 'Sold Out'}
+                  </button>
+                </div>
+
                 {isAdmin && (
                   <div className="event-admin-actions">
+                    <button
+                      type="button"
+                      onClick={() => setAddSeatsEvent(event)}
+                      className="btn btn-outline"
+                    >
+                      Add Seats
+                    </button>
                     <Link
                       to={`/admin/events/${event.id}/edit`}
                       state={{ event }}
@@ -324,6 +361,38 @@ export default function EventsPage() {
             Next
           </button>
         </div>
+      )}
+      {bookingEvent && (
+        <BookTicketModal
+          event={bookingEvent}
+          onClose={() => setBookingEvent(null)}
+          onSuccess={(data, bookedCount) => {
+            setEvents((prev) =>
+              prev.map((item) =>
+                item.id === bookingEvent.id
+                  ? { ...item, available_seats: item.available_seats - bookedCount }
+                  : item
+              )
+            );
+            setConfirmation(
+              `Booking confirmed! Reference: ${data.booking?.booking_reference || ''}`
+            );
+            setBookingEvent(null);
+          }}
+        />
+      )}
+
+      {addSeatsEvent && (
+        <AddSeatsModal
+          event={addSeatsEvent}
+          onClose={() => setAddSeatsEvent(null)}
+          onSuccess={(updatedEvent) => {
+            setEvents((prev) =>
+              prev.map((item) => (item.id === updatedEvent.id ? updatedEvent : item))
+            );
+            setAddSeatsEvent(null);
+          }}
+        />
       )}
     </section>
   );

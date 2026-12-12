@@ -4,6 +4,7 @@ import express from 'express';
 import pool from './config/db.js';
 import errorHandler from './middleware/errorMiddleware.js';
 import authRoutes from './routes/authRoutes.js';
+import bookingRoutes from './routes/bookingRoutes.js';
 import eventRoutes from './routes/eventRoutes.js';
 
 dotenv.config({ quiet: true });
@@ -27,6 +28,7 @@ app.get('/api/health', async (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 // Centralized error handler
 app.use(errorHandler);
